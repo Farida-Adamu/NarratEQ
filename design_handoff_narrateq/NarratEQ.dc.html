@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: #FAFAFA; font-family: 'Roboto', Arial, sans-serif; color: #3D3D3D; -webkit-font-smoothing: antialiased; }
+  ::selection { background: #DCE7F4; color: #1C2B5B; }
+  input, textarea, select, button { font-family: inherit; }
+  .tnum { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+  @keyframes neq-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes neq-fade-soft { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes neq-spin { to { transform: rotate(360deg); } }
+  ::placeholder { color: #9AA2B4; }
+  @media (max-width: 680px) {
+    .neq-h1-hero { font-size: 30px !important; }
+    .neq-h1-hero br { display: none; }
+    .neq-h1 { font-size: 27px !important; }
+    .neq-stats { grid-template-columns: 1fr 1fr !important; gap: 26px 24px !important; }
+    .neq-callouts { grid-template-columns: 1fr !important; }
+    .neq-form-grid { grid-template-columns: 1fr !important; }
+    .neq-rep-row { flex-direction: column !important; gap: 12px !important; }
+    .neq-rep-tag { width: auto !important; }
+    .neq-cta { flex-direction: column !important; align-items: flex-start !important; }
+    .neq-cta button { width: 100%; }
+    .neq-pad { padding-left: 22px !important; padding-right: 22px !important; }
+    .neq-hero-pad { padding-top: 9vh !important; }
+    .neq-nav-pad { padding-left: 18px !important; padding-right: 18px !important; gap: 10px !important; }
+    .neq-footer { flex-direction: column !important; gap: 32px !important; }
+    .neq-footer-links { gap: 40px !important; }
+  }
+  @media (max-width: 460px) {
+    .neq-stats { grid-template-columns: 1fr !important; }
+    .neq-nav-link { display: none !important; }
+  }
+</style>
+</helmet>
+
+<div style="min-height: 100vh; display: flex; flex-direction: column;">
+
+  <!-- NAV -->
+  <nav style="position: sticky; top: 0; z-index: 50; background: rgba(250,250,250,0.88); backdrop-filter: blur(10px); border-bottom: 1px solid #E6E8EE;">
+    <div class="neq-nav-pad" style="max-width: 1080px; margin: 0 auto; padding: 0 32px; height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <button onClick="{{ goHome }}" style="display: flex; align-items: baseline; gap: 2px; background: none; border: none; padding: 0; cursor: pointer;">
+        <span style="font-family: Georgia, 'Times New Roman', serif; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; color: #1E6CB7;">Narrat</span><span style="font-family: Georgia, 'Times New Roman', serif; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; color: #1C2B5B;">EQ</span>
+      </button>
+      <div style="display: flex; align-items: center; gap: 4px;">
+        <button class="neq-nav-link" onClick="{{ goHome }}" style="{{ navSearchStyle }}">Search</button>
+        <button class="neq-nav-link" onClick="{{ goReports }}" style="{{ navReportsStyle }}">Deep Dives</button>
+        <button class="neq-nav-link" onClick="{{ goAbout }}" style="{{ navAboutStyle }}">About</button>
+        <button onClick="{{ requestBrief }}" style="margin-left: 12px; white-space: nowrap; background: #1C2B5B; color: #FFFFFF; border: 1px solid #1C2B5B; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; box-shadow: 0 1px 2px rgba(28,43,91,0.14);" style-hover="margin-left: 12px; white-space: nowrap; background: #16224A; color: #FFFFFF; border: 1px solid #16224A; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; box-shadow: 0 2px 8px rgba(28,43,91,0.22);">Request a brief</button>
+      </div>
+    </div>
+  </nav>
+
+  <main style="flex: 1; width: 100%;">
+
+    <!-- ===================== HOME / SEARCH ===================== -->
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="Home / Search" style="max-width: 760px; margin: 0 auto; padding: 0 32px;">
+      <div class="neq-hero-pad" style="padding-top: 14vh; padding-bottom: 64px; animation: neq-fade 0.5s ease both;">
+
+        <h1 class="neq-h1-hero" style="margin: 0 0 14px; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 44px; line-height: 1.12; letter-spacing: -0.015em; color: #1C2B5B;">Ask a question about gender<br>equality in Nigeria.</h1>
+        <p style="margin: 0 0 34px; font-size: 18px; line-height: 1.55; color: #5B6478; max-width: 560px;">NarratEQ answers with a preview grounded in curated, sourced data, then puts a verified research brief in your hands within 48 hours.</p>
+
+        <!-- SEARCH BAR -->
+        <div style="position: relative; display: flex; align-items: center; background: #FFFFFF; border: 1.5px solid #D7DBE6; border-radius: 14px; box-shadow: 0 6px 22px rgba(28,43,91,0.07); transition: border-color 0.15s, box-shadow 0.15s;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="position: absolute; left: 20px; pointer-events: none;"><circle cx="11" cy="11" r="7" stroke="#8A93A6" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="#8A93A6" stroke-width="2" stroke-linecap="round"/></svg>
+          <input value="{{ query }}" onInput="{{ onQueryInput }}" onKeyDown="{{ onQueryKey }}" placeholder="e.g. Are girls in northern Nigeria less likely to finish school?" style="flex: 1; border: none; outline: none; background: transparent; padding: 20px 20px 20px 52px; font-size: 16.5px; color: #1C2B5B;" />
+          <button onClick="{{ onSearch }}" style="margin: 8px; flex-shrink: 0; background: #1E6CB7; color: #FFFFFF; border: none; padding: 12px 22px; border-radius: 9px; font-size: 15px; font-weight: 500; cursor: pointer;" style-hover="margin: 8px; flex-shrink: 0; background: #1C2B5B; color: #FFFFFF; border: none; padding: 12px 22px; border-radius: 9px; font-size: 15px; font-weight: 500; cursor: pointer;">Search</button>
+        </div>
+
+        <!-- EXAMPLE QUERIES -->
+        <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <span style="font-size: 13px; color: #8A93A6; margin-right: 2px;">Try:</span>
+          <sc-for list="{{ exampleQueries }}" as="ex" hint-placeholder-count="3">
+            <button onClick="{{ ex.onClick }}" style="background: #FFFFFF; border: 1px solid #E0E4EE; color: #3D6494; padding: 7px 13px; border-radius: 20px; font-size: 13px; cursor: pointer; transition: all 0.15s;" style-hover="background: #EEF4FB; border: 1px solid #BFD4EC; color: #1E6CB7; padding: 7px 13px; border-radius: 20px; font-size: 13px; cursor: pointer;">{{ ex.label }}</button>
+          </sc-for>
+        </div>
+
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- ===================== SEARCH RESULTS ===================== -->
+    <sc-if value="{{ isResults }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="Search results" style="max-width: 760px; margin: 0 auto; padding: 0 32px;">
+      <div style="padding-top: 40px; padding-bottom: 72px;">
+
+        <!-- QUERY HEADER -->
+        <button onClick="{{ goHome }}" style="display: inline-flex; align-items: center; gap: 6px; background: none; border: none; padding: 0; margin: 0 0 18px; color: #8A93A6; font-size: 13px; cursor: pointer;" style-hover="display: inline-flex; align-items: center; gap: 6px; background: none; border: none; padding: 0; margin: 0 0 18px; color: #1E6CB7; font-size: 13px; cursor: pointer;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>New search
+        </button>
+        <p style="margin: 0 0 8px; font-size: 12px; font-weight: 500; letter-spacing: 0.10em; text-transform: uppercase; color: #4C9AD6;">Your question</p>
+        <h1 style="margin: 0 0 32px; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 28px; line-height: 1.25; letter-spacing: -0.01em; color: #1C2B5B;">{{ activeQuery }}</h1>
+
+        <!-- LOADING -->
+        <sc-if value="{{ answering }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 28px 0; animation: neq-fade-soft 0.3s ease both;">
+            <div style="width: 16px; height: 16px; border: 2px solid #DCE7F4; border-top-color: #1E6CB7; border-radius: 50%; animation: neq-spin 0.7s linear infinite;"></div>
+            <span style="font-size: 14px; color: #8A93A6;">Reading curated sources…</span>
+          </div>
+        </sc-if>
+
+        <!-- ANSWER -->
+        <sc-if value="{{ answerReady }}" hint-placeholder-val="{{ true }}">
+        <div style="animation: neq-fade 0.45s ease both;">
+
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+            <span style="display: inline-flex; align-items: center; gap: 6px; background: #EEF4FB; border: 1px solid #DCE7F4; color: #1E6CB7; font-size: 11.5px; font-weight: 500; padding: 4px 10px; border-radius: 20px;">
+              <span style="width: 6px; height: 6px; border-radius: 50%; background: #1E6CB7;"></span>AI-generated preview
+            </span>
+            <span style="font-size: 12.5px; color: #9AA2B4;">Grounded in NarratEQ's curated dataset</span>
+          </div>
+
+          <div style="font-size: 17px; line-height: 1.72; color: #2B3242;">
+            <p style="margin: 0 0 16px;">Yes — and the gap is stark. Girls in Nigeria's North East and North West are far less likely to finish senior secondary school than girls in the South.<span style="display: inline-block; font-size: 11px; font-weight: 500; line-height: 1; background: #EEF4FB; color: #1E6CB7; border: 1px solid #DCE7F4; padding: 2px 6px; border-radius: 5px; margin: 0 2px; vertical-align: 2px; white-space: nowrap;">NBS 2024</span> Nationally, around 1 in 4 girls who start primary school never reach senior secondary,<span style="display: inline-block; font-size: 11px; font-weight: 500; line-height: 1; background: #EEF4FB; color: #1E6CB7; border: 1px solid #DCE7F4; padding: 2px 6px; border-radius: 5px; margin: 0 2px; vertical-align: 2px; white-space: nowrap;">NDHS 2023</span> but in the North West that figure approaches 1 in 2.<span style="display: inline-block; font-size: 11px; font-weight: 500; line-height: 1; background: #EEF4FB; color: #1E6CB7; border: 1px solid #DCE7F4; padding: 2px 6px; border-radius: 5px; margin: 0 2px; vertical-align: 2px; white-space: nowrap;">UNICEF 2022</span></p>
+            <p style="margin: 0;">The drivers compound one another. Early marriage pulls girls out before completion — about 30% marry before 18<span style="display: inline-block; font-size: 11px; font-weight: 500; line-height: 1; background: #EEF4FB; color: #1E6CB7; border: 1px solid #DCE7F4; padding: 2px 6px; border-radius: 5px; margin: 0 2px; vertical-align: 2px; white-space: nowrap;">UNICEF / NDHS 2023</span> — while distance to schools, direct cost, and insecurity weigh most heavily on northern households.<span style="display: inline-block; font-size: 11px; font-weight: 500; line-height: 1; background: #EEF4FB; color: #1E6CB7; border: 1px solid #DCE7F4; padding: 2px 6px; border-radius: 5px; margin: 0 2px; vertical-align: 2px; white-space: nowrap;">World Bank 2023</span> Where girls stay enrolled, completion climbs sharply with household income.<span style="display: inline-block; font-size: 11px; font-weight: 500; line-height: 1; background: #EEF4FB; color: #1E6CB7; border: 1px solid #DCE7F4; padding: 2px 6px; border-radius: 5px; margin: 0 2px; vertical-align: 2px; white-space: nowrap;">NBS 2024</span></p>
+          </div>
+
+          <p style="margin: 22px 0 0; font-size: 12.5px; line-height: 1.5; color: #9AA2B4; border-top: 1px solid #EEF0F4; padding-top: 14px;">This preview is AI-generated from curated data. Every figure in a requested brief is checked and signed off by a human analyst before delivery.</p>
+
+          <!-- RELATED DATA -->
+          <div style="margin-top: 40px;">
+            <p style="margin: 0 0 4px; font-size: 12px; font-weight: 500; letter-spacing: 0.10em; text-transform: uppercase; color: #8A93A6;">Related data points</p>
+            <sc-for list="{{ relatedPoints }}" as="r" hint-placeholder-count="2">
+              <div style="display: flex; gap: 22px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid #EEF0F4;">
+                <div class="tnum" style="flex-shrink: 0; width: 96px; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 26px; line-height: 1; color: #1E6CB7;">{{ r.value }}</div>
+                <div style="flex: 1;">
+                  <div style="font-size: 15px; line-height: 1.5; color: #2B3242;">{{ r.label }}</div>
+                  <div style="margin-top: 5px; font-size: 11.5px; color: #9AA2B4;">{{ r.source }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- CTA -->
+          <div class="neq-cta" style="margin-top: 40px; background: #1C2B5B; border-radius: 16px; padding: 32px 34px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 240px;">
+              <h2 style="margin: 0 0 6px; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 22px; color: #FFFFFF;">Request the full verified brief</h2>
+              <p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #AEBBD8;">A structured, source-checked research brief on this question — analyst-reviewed and delivered within 48 hours. No charge.</p>
+            </div>
+            <button onClick="{{ scrollToForm }}" style="flex-shrink: 0; white-space: nowrap; background: #FFFFFF; color: #1C2B5B; border: none; padding: 14px 26px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer;" style-hover="flex-shrink: 0; white-space: nowrap; background: #EEF4FB; color: #1C2B5B; border: none; padding: 14px 26px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer;">Request a brief →</button>
+          </div>
+
+          <!-- REQUEST FORM / CONFIRMATION -->
+          <div ref="{{ setFormRef }}" style="margin-top: 28px; scroll-margin-top: 84px;">
+
+            <sc-if value="{{ formSubmitted }}" hint-placeholder-val="{{ false }}">
+              <div style="background: #FFFFFF; border: 1px solid #E6E8EE; border-radius: 16px; padding: 44px 40px; text-align: center; animation: neq-fade 0.4s ease both;">
+                <div style="width: 52px; height: 52px; border-radius: 50%; background: #EEF4FB; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="#1E6CB7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <h2 style="margin: 0 0 10px; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 24px; color: #1C2B5B;">Request received</h2>
+                <p style="margin: 0 auto 6px; max-width: 440px; font-size: 15.5px; line-height: 1.6; color: #5B6478;">Thank you. A NarratEQ analyst will prepare your verified brief and be in touch with you within <strong style="color: #1C2B5B;">48 hours</strong>.</p>
+                <p style="margin: 0 auto 26px; max-width: 440px; font-size: 13px; line-height: 1.6; color: #9AA2B4;">In the meantime, you can preview the standard of our work in the sample reports.</p>
+                <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                  <button onClick="{{ goReports }}" style="background: #1E6CB7; color: #FFFFFF; border: none; padding: 12px 22px; border-radius: 9px; font-size: 14.5px; font-weight: 500; cursor: pointer;" style-hover="background: #1C2B5B; color: #FFFFFF; border: none; padding: 12px 22px; border-radius: 9px; font-size: 14.5px; font-weight: 500; cursor: pointer;">View sample reports</button>
+                  <button onClick="{{ resetForm }}" style="background: #FFFFFF; color: #5B6478; border: 1px solid #DDE1EB; padding: 12px 22px; border-radius: 9px; font-size: 14.5px; font-weight: 500; cursor: pointer;" style-hover="background: #F4F6FA; color: #1C2B5B; border: 1px solid #DDE1EB; padding: 12px 22px; border-radius: 9px; font-size: 14.5px; font-weight: 500; cursor: pointer;">Request another</button>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ formOpen }}" hint-placeholder-val="{{ true }}">
+              <form onSubmit="{{ onSubmitForm }}" style="background: #FFFFFF; border: 1px solid #E6E8EE; border-radius: 16px; padding: 34px 34px 30px;">
+                <h2 style="margin: 0 0 4px; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 22px; color: #1C2B5B;">Request a research brief</h2>
+                <p style="margin: 0 0 26px; font-size: 14px; color: #8A93A6;">Tell us a little about your work. Fields marked <span style="color: #1E6CB7;">*</span> are required.</p>
+
+                <div class="neq-form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px;">
+                  <label style="display: flex; flex-direction: column; gap: 7px;">
+                    <span style="font-size: 13px; font-weight: 500; color: #2B3242;">Name <span style="color: #1E6CB7;">*</span></span>
+                    <input required value="{{ fName }}" onInput="{{ onName }}" placeholder="Your full name" style="border: 1px solid #DDE1EB; border-radius: 9px; padding: 12px 14px; font-size: 15px; color: #1C2B5B; outline: none; transition: border-color 0.15s;" style-focus="border: 1px solid #1E6CB7; border-radius: 9px; padding: 12px 14px; font-size: 15px; color: #1C2B5B; outline: none; box-shadow: 0 0 0 3px rgba(30,108,183,0.10);" />
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 7px;">
+                    <span style="font-size: 13px; font-weight: 500; color: #2B3242;">Organisation <span style="color: #1E6CB7;">*</span></span>
+                    <input required value="{{ fOrg }}" onInput="{{ onOrg }}" placeholder="Newsroom, NGO, agency…" style="border: 1px solid #DDE1EB; border-radius: 9px; padding: 12px 14px; font-size: 15px; color: #1C2B5B; outline: none; transition: border-color 0.15s;" style-focus="border: 1px solid #1E6CB7; border-radius: 9px; padding: 12px 14px; font-size: 15px; color: #1C2B5B; outline: none; box-shadow: 0 0 0 3px rgba(30,108,183,0.10);" />
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 7px;">
+                    <span style="font-size: 13px; font-weight: 500; color: #2B3242;">Your role <span style="color: #1E6CB7;">*</span></span>
+                    <div style="position: relative;">
+                      <select required value="{{ fRole }}" onChange="{{ onRole }}" style="width: 100%; appearance: none; -webkit-appearance: none; border: 1px solid #DDE1EB; border-radius: 9px; padding: 12px 38px 12px 14px; font-size: 15px; color: #1C2B5B; background: #FFFFFF; outline: none; cursor: pointer;" style-focus="width: 100%; appearance: none; -webkit-appearance: none; border: 1px solid #1E6CB7; border-radius: 9px; padding: 12px 38px 12px 14px; font-size: 15px; color: #1C2B5B; background: #FFFFFF; outline: none; cursor: pointer; box-shadow: 0 0 0 3px rgba(30,108,183,0.10);">
+                        <option value="" disabled>Select your role</option>
+                        <sc-for list="{{ roleOptions }}" as="ro" hint-placeholder-count="5">
+                          <option value="{{ ro }}">{{ ro }}</option>
+                        </sc-for>
+                      </select>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none;"><path d="M6 9l6 6 6-6" stroke="#8A93A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                  </label>
+                  <label style="display: flex; flex-direction: column; gap: 7px;">
+                    <span style="font-size: 13px; font-weight: 500; color: #2B3242;">Deadline</span>
+                    <input value="{{ fDeadline }}" onInput="{{ onDeadline }}" type="date" style="border: 1px solid #DDE1EB; border-radius: 9px; padding: 11px 14px; font-size: 15px; color: #1C2B5B; outline: none; transition: border-color 0.15s;" style-focus="border: 1px solid #1E6CB7; border-radius: 9px; padding: 11px 14px; font-size: 15px; color: #1C2B5B; outline: none; box-shadow: 0 0 0 3px rgba(30,108,183,0.10);" />
+                  </label>
+                  <label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 7px;">
+                    <span style="font-size: 13px; font-weight: 500; color: #2B3242;">What are you working on? <span style="color: #1E6CB7;">*</span></span>
+                    <textarea required value="{{ fWorking }}" onInput="{{ onWorking }}" rows="3" placeholder="A sentence or two on your story, report, or decision — so we can tailor the brief." style="resize: vertical; border: 1px solid #DDE1EB; border-radius: 9px; padding: 12px 14px; font-size: 15px; line-height: 1.5; color: #1C2B5B; outline: none; transition: border-color 0.15s; min-height: 84px;" style-focus="resize: vertical; border: 1px solid #1E6CB7; border-radius: 9px; padding: 12px 14px; font-size: 15px; line-height: 1.5; color: #1C2B5B; outline: none; box-shadow: 0 0 0 3px rgba(30,108,183,0.10); min-height: 84px;"></textarea>
+                  </label>
+                </div>
+
+                <div style="margin-top: 26px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
+                  <button type="submit" style="white-space: nowrap; background: #1C2B5B; color: #FFFFFF; border: 1px solid #1C2B5B; padding: 14px 30px; border-radius: 10px; font-size: 15px; font-weight: 500; cursor: pointer; box-shadow: 0 1px 2px rgba(28,43,91,0.14);" style-hover="white-space: nowrap; background: #16224A; color: #FFFFFF; border: 1px solid #16224A; padding: 14px 30px; border-radius: 10px; font-size: 15px; font-weight: 500; cursor: pointer; box-shadow: 0 3px 10px rgba(28,43,91,0.22);">Submit request</button>
+                  <span style="font-size: 13px; color: #8A93A6;">Turnaround: <strong style="color: #2B3242; font-weight: 500;">48 hours</strong> · Free for journalists &amp; researchers</span>
+                </div>
+              </form>
+            </sc-if>
+
+          </div>
+
+        </div>
+        </sc-if>
+
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- ===================== SAMPLE REPORTS LISTING ===================== -->
+    <sc-if value="{{ isReports }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="Sample reports" style="max-width: 820px; margin: 0 auto; padding: 0 32px;">
+      <div style="padding-top: 56px; padding-bottom: 80px; animation: neq-fade 0.45s ease both;">
+
+        <p style="margin: 0 0 12px; font-size: 12px; font-weight: 500; letter-spacing: 0.10em; text-transform: uppercase; color: #4C9AD6;">The library</p>
+        <h1 class="neq-h1" style="margin: 0 0 12px; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 36px; line-height: 1.14; letter-spacing: -0.015em; color: #1C2B5B;">Sample research briefs</h1>
+        <p style="margin: 0 0 44px; font-size: 17px; line-height: 1.6; color: #5B6478; max-width: 600px;">Pre-published briefs from the NarratEQ desk. Each one is the standard of work you receive when you request your own — structured, sourced, and analyst-reviewed.</p>
+
+        <div style="border-top: 1px solid #E6E8EE;">
+          <sc-for list="{{ reports }}" as="rep" hint-placeholder-count="3">
+            <div class="neq-rep-row" style="display: flex; gap: 28px; align-items: flex-start; padding: 30px 0; border-bottom: 1px solid #E6E8EE;">
+              <div class="neq-rep-tag" style="flex-shrink: 0; width: 132px; padding-top: 3px;">
+                <span style="display: inline-block; font-size: 11.5px; font-weight: 500; letter-spacing: 0.02em; color: {{ rep.tagColor }}; background: #EEF4FB; border: 1px solid #DCE7F4; padding: 4px 10px; border-radius: 6px;">{{ rep.tag }}</span>
+              </div>
+              <div style="flex: 1; min-width: 0;">
+                <h2 style="margin: 0 0 7px; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 21px; line-height: 1.3; color: #1C2B5B;">{{ rep.title }}</h2>
+                <p style="margin: 0 0 14px; font-size: 14.5px; line-height: 1.55; color: #5B6478;">{{ rep.desc }}</p>
+                <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
+                  <button onClick="{{ openReport }}" style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; background: none; border: none; padding: 0; color: #1E6CB7; font-size: 14px; font-weight: 500; cursor: pointer;" style-hover="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; background: none; border: none; padding: 0; color: #1C2B5B; font-size: 14px; font-weight: 500; cursor: pointer;">Read brief <span style="font-size: 15px;">→</span></button>
+                  <span style="font-size: 12.5px; color: #9AA2B4;">{{ rep.meta }}</span>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="margin-top: 44px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+          <p style="margin: 0; font-size: 15px; color: #5B6478;">Don't see your topic? Request a brief on any question.</p>
+          <button onClick="{{ requestBrief }}" style="white-space: nowrap; background: #1C2B5B; color: #FFFFFF; border: 1px solid #1C2B5B; padding: 12px 24px; border-radius: 10px; font-size: 14.5px; font-weight: 500; cursor: pointer;" style-hover="white-space: nowrap; background: #16224A; color: #FFFFFF; border: 1px solid #16224A; padding: 12px 24px; border-radius: 10px; font-size: 14.5px; font-weight: 500; cursor: pointer;">Request a brief</button>
+        </div>
+
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- ===================== SINGLE REPORT VIEW ===================== -->
+    <sc-if value="{{ isReport }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="Sample report" style="max-width: 720px; margin: 0 auto; padding: 0 32px;">
+      <div style="padding-top: 44px; padding-bottom: 84px; animation: neq-fade 0.45s ease both;">
+
+        <button onClick="{{ goReports }}" style="display: inline-flex; align-items: center; gap: 6px; background: none; border: none; padding: 0; margin: 0 0 26px; color: #8A93A6; font-size: 13px; cursor: pointer;" style-hover="display: inline-flex; align-items: center; gap: 6px; background: none; border: none; padding: 0; margin: 0 0 26px; color: #1E6CB7; font-size: 13px; cursor: pointer;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>All sample reports
+        </button>
+
+        <!-- HEADER -->
+        <span style="display: inline-block; font-size: 11.5px; font-weight: 500; color: #1E6CB7; background: #EEF4FB; border: 1px solid #DCE7F4; padding: 4px 10px; border-radius: 6px;">Education</span>
+        <h1 class="neq-h1" style="margin: 16px 0 18px; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 38px; line-height: 1.15; letter-spacing: -0.015em; color: #1C2B5B;">The Northern Gap: Girls' Secondary Completion in Nigeria</h1>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding-bottom: 26px; border-bottom: 1px solid #E6E8EE;">
+          <span style="font-size: 13px; color: #9AA2B4;">NarratEQ Research Desk · Verified brief · May 2026</span>
+          <button onClick="{{ downloadPdf }}" style="display: inline-flex; align-items: center; gap: 7px; background: #FFFFFF; color: #1E6CB7; border: 1px solid #C9D9EE; padding: 9px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 500; cursor: pointer;" style-hover="display: inline-flex; align-items: center; gap: 7px; background: #EEF4FB; color: #1C2B5B; border: 1px solid #BFD4EC; padding: 9px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 500; cursor: pointer;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF
+          </button>
+        </div>
+
+        <!-- HEADLINE FINDING -->
+        <div style="margin: 36px 0 32px;">
+          <p style="margin: 0 0 8px; font-size: 12px; font-weight: 500; letter-spacing: 0.10em; text-transform: uppercase; color: #4C9AD6;">Headline finding</p>
+          <p style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 25px; line-height: 1.42; color: #1C2B5B;">A girl in Nigeria's North West is nearly <strong style="color: #1E6CB7;">twice as likely</strong> to leave school before completing senior secondary as a girl in the South — a gap driven less by ability than by geography, income, and marriage.</p>
+        </div>
+
+        <!-- SUMMARY -->
+        <div style="font-size: 16.5px; line-height: 1.74; color: #2B3242;">
+          <h2 style="margin: 0 0 12px; font-family: Roboto, sans-serif; font-weight: 700; font-size: 18px; color: #1E6CB7;">Summary</h2>
+          <p style="margin: 0 0 16px;">Nigeria has made real progress on primary enrolment, but completion of senior secondary remains deeply uneven for girls. Nationally, roughly one in four girls who start primary school never reaches senior secondary. In the North West and North East, that share approaches one in two. The pattern is not explained by aptitude: where girls remain enrolled, their performance tracks closely with boys'. It is explained by the conditions around schooling — distance, direct and indirect cost, insecurity, and the timing of marriage.</p>
+          <p style="margin: 0;">These factors compound. A household facing school fees, a long and unsafe journey, and social pressure toward early marriage will more often withdraw a daughter than a son. Closing the gap therefore depends less on a single intervention than on lowering several barriers at once — a finding consistent across the data sources reviewed below.</p>
+        </div>
+
+        <!-- DATA CALLOUTS -->
+        <div class="neq-callouts" style="margin: 36px 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: #E6E8EE; border: 1px solid #E6E8EE; border-radius: 14px; overflow: hidden;">
+          <div style="background: #FFFFFF; padding: 24px 22px;">
+            <div class="tnum" style="font-family: Georgia, serif; font-weight: 700; font-size: 30px; color: #1E6CB7; line-height: 1;">~1 in 2</div>
+            <div style="margin-top: 10px; font-size: 13px; line-height: 1.45; color: #5B6478;">girls in the North West do not complete senior secondary</div>
+          </div>
+          <div style="background: #FFFFFF; padding: 24px 22px;">
+            <div class="tnum" style="font-family: Georgia, serif; font-weight: 700; font-size: 30px; color: #1E6CB7; line-height: 1;">76%</div>
+            <div style="margin-top: 10px; font-size: 13px; line-height: 1.45; color: #5B6478;">of out-of-school girls live in the North East &amp; North West</div>
+          </div>
+          <div style="background: #FFFFFF; padding: 24px 22px;">
+            <div class="tnum" style="font-family: Georgia, serif; font-weight: 700; font-size: 30px; color: #1E6CB7; line-height: 1;">30%</div>
+            <div style="margin-top: 10px; font-size: 13px; line-height: 1.45; color: #5B6478;">of girls marry before 18, ending schooling early</div>
+          </div>
+        </div>
+
+        <!-- PULL QUOTE -->
+        <blockquote style="margin: 36px 0; padding: 4px 0 4px 24px; border-left: 3px solid #1E6CB7;">
+          <p style="margin: 0; font-family: Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.55; color: #1C2B5B;">"Where a girl is born in Nigeria predicts whether she finishes school more reliably than how well she does in class."</p>
+        </blockquote>
+
+        <!-- WHAT THE DATA SUGGESTS -->
+        <div style="font-size: 16.5px; line-height: 1.74; color: #2B3242;">
+          <h2 style="margin: 0 0 12px; font-family: Roboto, sans-serif; font-weight: 700; font-size: 18px; color: #1E6CB7;">What the data suggests</h2>
+          <p style="margin: 0 0 16px;">Interventions that move a single barrier in isolation — a one-off cash transfer, or a new school building far from where girls live — show modest effects. Programmes that combine reduced cost, safe and shorter journeys, and engagement with families on the timing of marriage show the largest gains in completion. Household income remains the strongest single predictor: completion rises steeply across wealth quintiles, in every region.</p>
+        </div>
+
+        <!-- SOURCES -->
+        <div style="margin-top: 40px; padding-top: 26px; border-top: 1px solid #E6E8EE;">
+          <h2 style="margin: 0 0 16px; font-family: Roboto, sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.02em; color: #1C2B5B;">Sources</h2>
+          <ol style="margin: 0; padding: 0; list-style: none; counter-reset: src;">
+            <sc-for list="{{ sources }}" as="src" hint-placeholder-count="5">
+              <li style="display: flex; gap: 12px; padding: 9px 0; font-size: 13.5px; line-height: 1.5; color: #5B6478;">
+                <span style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: #EEF4FB; color: #1E6CB7; font-size: 11.5px; font-weight: 500; display: flex; align-items: center; justify-content: center;">{{ src.n }}</span>
+                <span>{{ src.text }}</span>
+              </li>
+            </sc-for>
+          </ol>
+        </div>
+
+        <!-- CTA -->
+        <div style="margin-top: 44px; background: #1C2B5B; border-radius: 16px; padding: 34px; text-align: center;">
+          <h2 style="margin: 0 0 8px; font-family: Georgia, serif; font-weight: 700; font-size: 23px; color: #FFFFFF;">Need a brief like this on your topic?</h2>
+          <p style="margin: 0 auto 22px; max-width: 440px; font-size: 15px; line-height: 1.6; color: #AEBBD8;">Ask NarratEQ a question and we'll deliver a verified, source-checked brief within 48 hours.</p>
+          <button onClick="{{ requestBrief }}" style="white-space: nowrap; background: #FFFFFF; color: #1C2B5B; border: none; padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer;" style-hover="white-space: nowrap; background: #EEF4FB; color: #1C2B5B; border: none; padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer;">Request a brief on a different topic →</button>
+        </div>
+
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- ===================== ABOUT ===================== -->
+    <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="About" style="max-width: 720px; margin: 0 auto; padding: 0 32px;">
+      <div style="padding-top: 56px; padding-bottom: 84px; animation: neq-fade 0.45s ease both;">
+
+        <p style="margin: 0 0 12px; font-size: 12px; font-weight: 500; letter-spacing: 0.10em; text-transform: uppercase; color: #4C9AD6;">About</p>
+        <h1 class="neq-h1" style="margin: 0 0 22px; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 36px; line-height: 1.16; letter-spacing: -0.015em; color: #1C2B5B;">A focused way to get trustworthy gender data on Nigeria.</h1>
+        <p style="margin: 0 0 48px; font-size: 18px; line-height: 1.65; color: #5B6478;">NarratEQ turns a question about gender equality in Nigeria into a sourced answer in seconds — and a verified research brief within 48 hours. It is built for people who report, decide, and advocate, and who need data they can stand behind.</p>
+
+        <div style="display: flex; flex-direction: column; gap: 38px;">
+
+          <div>
+            <h2 style="margin: 0 0 10px; font-family: Roboto, sans-serif; font-weight: 700; font-size: 17px; color: #1E6CB7;">Who it's for</h2>
+            <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #2B3242;">Journalists working to deadline, researchers and students, policy and programme staff, and advocates. If your work depends on an accurate figure with a citation attached, NarratEQ is built for you. It is free for journalists and researchers.</p>
+          </div>
+
+          <div>
+            <h2 style="margin: 0 0 10px; font-family: Roboto, sans-serif; font-weight: 700; font-size: 17px; color: #1E6CB7;">How the data is curated</h2>
+            <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #2B3242;">We draw only from a defined set of sources: national statistics (NBS), the Demographic and Health Survey, the World Bank, UN agencies, and peer-reviewed studies. Each figure is logged with its source, year, and geographic scope before it enters the dataset. We do not ingest open web text. When sources disagree, we keep both and say so.</p>
+          </div>
+
+          <div>
+            <h2 style="margin: 0 0 10px; font-family: Roboto, sans-serif; font-weight: 700; font-size: 17px; color: #1E6CB7;">How the AI and human review work</h2>
+            <p style="margin: 0 0 14px; font-size: 16px; line-height: 1.7; color: #2B3242;">The instant preview is generated by an AI model constrained to the curated dataset — it can only cite figures that exist in our records, and every claim carries its source label. Previews are a starting point, not a finished product.</p>
+            <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #2B3242;">A requested brief is different. A human analyst checks every figure against its original source, resolves any conflicts, and signs off before the brief is delivered. Nothing reaches you unreviewed.</p>
+          </div>
+
+          <div>
+            <h2 style="margin: 0 0 10px; font-family: Roboto, sans-serif; font-weight: 700; font-size: 17px; color: #1E6CB7;">Our mission</h2>
+            <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #2B3242;">NarratEQ exists to put better gender data in more hands. Accurate, well-sourced figures lead to better reporting and better decisions — and that is the whole purpose of this tool.</p>
+          </div>
+
+        </div>
+
+        <div style="margin-top: 50px; padding-top: 30px; border-top: 1px solid #E6E8EE; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+          <p style="margin: 0; font-size: 16px; color: #5B6478;">Have a question? Start with a search.</p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button onClick="{{ goHome }}" style="background: #1E6CB7; color: #FFFFFF; border: none; padding: 12px 22px; border-radius: 9px; font-size: 14.5px; font-weight: 500; cursor: pointer;" style-hover="background: #1C2B5B; color: #FFFFFF; border: none; padding: 12px 22px; border-radius: 9px; font-size: 14.5px; font-weight: 500; cursor: pointer;">Search NarratEQ</button>
+            <button onClick="{{ requestBrief }}" style="white-space: nowrap; background: #1C2B5B; color: #FFFFFF; border: 1px solid #1C2B5B; padding: 12px 22px; border-radius: 9px; font-size: 14.5px; font-weight: 500; cursor: pointer;" style-hover="white-space: nowrap; background: #16224A; color: #FFFFFF; border: 1px solid #16224A; padding: 12px 22px; border-radius: 9px; font-size: 14.5px; font-weight: 500; cursor: pointer;">Request a brief</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    </sc-if>
+
+    <!--PAGES_END-->
+  </main>
+
+  <!-- FOOTER -->
+  <footer style="margin-top: auto; background: #14213F; color: #C7D0E4;">
+    <div class="neq-footer" style="max-width: 1080px; margin: 0 auto; padding: 52px 32px 40px; display: flex; justify-content: space-between; align-items: flex-start; gap: 48px; flex-wrap: wrap;">
+      <div style="max-width: 360px;">
+        <div style="display: flex; align-items: baseline; gap: 2px; margin-bottom: 14px;">
+          <span style="font-family: Georgia, 'Times New Roman', serif; font-size: 22px; font-weight: 700; color: #6FA8DC;">Narrat</span><span style="font-family: Georgia, 'Times New Roman', serif; font-size: 22px; font-weight: 700; color: #FFFFFF;">EQ</span>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #9FB0CE;">A gender data research service. Ask a question, get a sourced preview, and receive a verified, reviewed brief.</p>
+      </div>
+      <div class="neq-footer-links" style="display: flex; gap: 64px; flex-wrap: wrap;">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-size: 11.5px; font-weight: 500; letter-spacing: 0.10em; text-transform: uppercase; color: #6F80A6;">Explore</span>
+          <button onClick="{{ goHome }}" style="text-align: left; background: none; border: none; padding: 0; color: #C7D0E4; font-size: 14px; cursor: pointer;" style-hover="text-align: left; background: none; border: none; padding: 0; color: #FFFFFF; font-size: 14px; cursor: pointer;">Search</button>
+          <button onClick="{{ goReports }}" style="text-align: left; background: none; border: none; padding: 0; color: #C7D0E4; font-size: 14px; cursor: pointer;" style-hover="text-align: left; background: none; border: none; padding: 0; color: #FFFFFF; font-size: 14px; cursor: pointer;">Deep Dives</button>
+          <button onClick="{{ goAbout }}" style="text-align: left; background: none; border: none; padding: 0; color: #C7D0E4; font-size: 14px; cursor: pointer;" style-hover="text-align: left; background: none; border: none; padding: 0; color: #FFFFFF; font-size: 14px; cursor: pointer;">About</button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span style="font-size: 11.5px; font-weight: 500; letter-spacing: 0.10em; text-transform: uppercase; color: #6F80A6;">Get a brief</span>
+          <button onClick="{{ requestBrief }}" style="text-align: left; background: none; border: none; padding: 0; color: #C7D0E4; font-size: 14px; cursor: pointer;" style-hover="text-align: left; background: none; border: none; padding: 0; color: #FFFFFF; font-size: 14px; cursor: pointer;">Request a brief</button>
+          <span style="font-size: 14px; color: #6F80A6;">Free for journalists &amp; researchers</span>
+          <span style="font-size: 14px; color: #6F80A6;">48-hour turnaround</span>
+        </div>
+      </div>
+    </div>
+    <div style="border-top: 1px solid #233355;">
+      <div style="max-width: 1080px; margin: 0 auto; padding: 18px 32px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <span style="font-size: 12.5px; color: #6F80A6;">© 2026 NarratEQ</span>
+        <span style="font-size: 12.5px; color: #6F80A6;">Lagos · Abuja</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1120, &quot;height&quot;: 820}}">
+class Component extends DCLogic {
+  state = {
+    page: 'home',
+    query: '',
+    activeQuery: '',
+    answering: false,
+    form: { name: '', org: '', role: '', working: '', deadline: '' },
+    formSubmitted: false,
+  };
+
+  // ---- navigation ----
+  go(page) {
+    this.setState({ page });
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  goHome = () => this.go('home');
+  goReports = () => this.go('reports');
+  goAbout = () => this.go('about');
+
+  runSearch(q) {
+    const query = (q || '').trim();
+    if (!query) return;
+    this.setState({ page: 'results', activeQuery: query, query, answering: true, formSubmitted: false });
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'auto' });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ answering: false }), 650);
+  }
+  onSearch = () => this.runSearch(this.state.query);
+  onQueryInput = (e) => this.setState({ query: e.target.value });
+  onQueryKey = (e) => { if (e.key === 'Enter') this.runSearch(this.state.query); };
+
+  requestBrief = () => {
+    const q = this.state.activeQuery || 'Are girls in northern Nigeria less likely to finish school?';
+    this.setState({ page: 'results', activeQuery: this.state.activeQuery || q, query: this.state.query || q, answering: false, formSubmitted: false });
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'auto' });
+    setTimeout(() => this.scrollToForm(), 60);
+  };
+
+  setFormRef = (el) => { this._formEl = el; };
+  scrollToForm = () => {
+    if (this._formEl && typeof window !== 'undefined') {
+      const top = this._formEl.getBoundingClientRect().top + window.pageYOffset - 84;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  };
+
+  openReport = () => this.go('report');
+  downloadPdf = () => { if (typeof window !== 'undefined') window.print(); };
+
+  // ---- form ----
+  onField = (key) => (e) => this.setState(s => ({ form: { ...s.form, [key]: e.target.value } }));
+  onSubmitForm = (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    this.setState({ formSubmitted: true });
+  };
+  resetForm = () => this.setState({ formSubmitted: false, form: { name: '', org: '', role: '', working: '', deadline: '' } });
+
+  navStyle(active) {
+    const base = 'background: none; border: none; padding: 8px 13px; border-radius: 8px; font-size: 14px; cursor: pointer; transition: all 0.15s;';
+    return active
+      ? base + ' color: #1C2B5B; font-weight: 700;'
+      : base + ' color: #5B6478; font-weight: 400;';
+  }
+
+  renderVals() {
+    const { page, query, activeQuery, form, formSubmitted } = this.state;
+    const ex = [
+      'Women in elected office',
+      'Maternal mortality by state',
+      'Girls who finish secondary school',
+    ];
+    return {
+      isHome: page === 'home',
+      isResults: page === 'results',
+      isReports: page === 'reports',
+      isReport: page === 'report',
+      isAbout: page === 'about',
+
+      goHome: this.goHome,
+      goReports: this.goReports,
+      goAbout: this.goAbout,
+      requestBrief: this.requestBrief,
+
+      navSearchStyle: this.navStyle(page === 'home' || page === 'results'),
+      navReportsStyle: this.navStyle(page === 'reports' || page === 'report'),
+      navAboutStyle: this.navStyle(page === 'about'),
+
+      query,
+      onQueryInput: this.onQueryInput,
+      onQueryKey: this.onQueryKey,
+      onSearch: this.onSearch,
+      exampleQueries: ex.map(label => ({ label, onClick: () => this.runSearch(label) })),
+
+      stats: [
+        { value: '1,047', unit: '', label: 'Maternal deaths per 100,000 live births — among the world\u2019s highest', source: 'WHO, 2023' },
+        { value: '4.4', unit: '%', label: 'Of seats in the National Assembly held by women', source: 'IPU, 2024' },
+        { value: '30', unit: '%', label: 'Of girls are married before their 18th birthday', source: 'UNICEF / NDHS, 2023' },
+        { value: '53', unit: '%', label: 'Female labour-force participation, vs. 60% for men', source: 'World Bank, 2023' },
+      ],
+
+      activeQuery,
+      answering: this.state.answering,
+      answerReady: !this.state.answering,
+
+      // form
+      fName: form.name, fOrg: form.org, fRole: form.role, fWorking: form.working, fDeadline: form.deadline,
+      onName: this.onField('name'), onOrg: this.onField('org'), onRole: this.onField('role'),
+      onWorking: this.onField('working'), onDeadline: this.onField('deadline'),
+      onSubmitForm: this.onSubmitForm,
+      resetForm: this.resetForm,
+      formSubmitted,
+      formOpen: !formSubmitted,
+      setFormRef: this.setFormRef,
+      scrollToForm: this.scrollToForm,
+      openReport: this.openReport,
+      downloadPdf: this.downloadPdf,
+      sources: [
+        'National Bureau of Statistics (NBS). Nigeria Education Indicators, 2024.',
+        'Nigeria Demographic and Health Survey (NDHS), 2023.',
+        'UNICEF Nigeria. Girls\u2019 Education Fact Sheet, 2022.',
+        'World Bank. Nigeria Gender Data Portal \u2014 Education & Labour, 2023.',
+        'Multiple Indicator Cluster Survey (MICS) / NBS, 2021.',
+      ].map((text, i) => ({ n: i + 1, text })),
+
+      relatedPoints: [
+        { value: '76%', label: 'of out-of-school girls in Nigeria live in the North East and North West', source: 'UNICEF, 2022' },
+        { value: '2.3\u00d7', label: 'a girl in the North West is more likely to never attend school than one in the South East', source: 'NBS / MICS, 2021' },
+      ],
+
+      reports: [
+        { tag: 'Education', tagColor: '#1E6CB7', title: 'The Northern Gap: Girls\u2019 Secondary Completion in Nigeria', desc: 'Why regional and economic divides keep millions of girls out of the classroom — and what the data says about closing them.', meta: 'Published May 2026 · 14 pages' },
+        { tag: 'Political Participation', tagColor: '#1C2B5B', title: 'Counting Women: Female Representation in Elected Office', desc: 'A decade of National and State Assembly results, mapped against quota efforts and party gatekeeping.', meta: 'Published Apr 2026 · 11 pages' },
+        { tag: 'Maternal Health', tagColor: '#4C9AD6', title: 'Surviving Childbirth: Nigeria\u2019s Maternal Mortality Divide', desc: 'State-by-state maternal mortality, read against health-worker density, antenatal coverage and distance to care.', meta: 'Published Mar 2026 · 13 pages' },
+      ],
+
+      roleOptions: ['Journalist / Reporter', 'Researcher / Academic', 'Policy / Government', 'NGO / Civil society', 'Communications / Advocacy', 'Student', 'Other'],
+    };
+  }
+}
+</script>
+</body>
+</html>

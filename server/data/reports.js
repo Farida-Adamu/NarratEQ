@@ -1,0 +1,103 @@
+const reports = [
+  {
+    id: 'northern-gap-girls-secondary',
+    tag: 'Education',
+    tagColor: '#1E6CB7',
+    title: "The Northern Gap: Girls' Secondary Completion in Nigeria",
+    desc: "Why regional and economic divides keep millions of girls out of the classroom — and what the data says about closing them.",
+    meta: 'Published May 2026 · 14 pages',
+    category: 'Education',
+    deskLine: 'NarratEQ Research Desk · Verified brief · May 2026',
+    headlineFinding: {
+      pre: "A girl in Nigeria's North West is nearly ",
+      strong: 'twice as likely',
+      post: ' to leave school before completing senior secondary as a girl in the South — a gap driven less by ability than by geography, income, and marriage.',
+    },
+    summary: [
+      "Nigeria has made real progress on primary enrolment, but completion of senior secondary remains deeply uneven for girls. Nationally, roughly one in four girls who start primary school never reaches senior secondary. In the North West and North East, that share approaches one in two. The pattern is not explained by aptitude: where girls remain enrolled, their performance tracks closely with boys'. It is explained by the conditions around schooling — distance, direct and indirect cost, insecurity, and the timing of marriage.",
+      'These factors compound. A household facing school fees, a long and unsafe journey, and social pressure toward early marriage will more often withdraw a daughter than a son. Closing the gap therefore depends less on a single intervention than on lowering several barriers at once — a finding consistent across the data sources reviewed below.',
+    ],
+    callouts: [
+      { value: '~1 in 2', label: 'girls in the North West do not complete senior secondary' },
+      { value: '76%', label: 'of out-of-school girls live in the North East & North West' },
+      { value: '30%', label: 'of girls marry before 18, ending schooling early' },
+    ],
+    pullQuote: 'Where a girl is born in Nigeria predicts whether she finishes school more reliably than how well she does in class.',
+    suggests: 'Interventions that move a single barrier in isolation — a one-off cash transfer, or a new school building far from where girls live — show modest effects. Programmes that combine reduced cost, safe and shorter journeys, and engagement with families on the timing of marriage show the largest gains in completion. Household income remains the strongest single predictor: completion rises steeply across wealth quintiles, in every region.',
+    sources: [
+      'National Bureau of Statistics (NBS). Nigeria Education Indicators, 2024.',
+      'Nigeria Demographic and Health Survey (NDHS), 2023.',
+      'UNICEF Nigeria. Girls’ Education Fact Sheet, 2022.',
+      'World Bank. Nigeria Gender Data Portal — Education & Labour, 2023.',
+      'Multiple Indicator Cluster Survey (MICS) / NBS, 2021.',
+    ],
+  },
+  {
+    id: 'counting-women-elected-office',
+    tag: 'Political Participation',
+    tagColor: '#1C2B5B',
+    title: 'Counting Women: Female Representation in Elected Office',
+    desc: "A decade of National and State Assembly results, mapped against quota efforts and party gatekeeping.",
+    meta: 'Published Apr 2026 · 11 pages',
+    category: 'Political Participation',
+    deskLine: 'NarratEQ Research Desk · Verified brief · April 2026',
+    headlineFinding: {
+      pre: 'Women hold fewer than ',
+      strong: '5% of National Assembly seats',
+      post: ' — one of the lowest shares in the world, and a figure that has barely moved in over a decade of elections.',
+    },
+    summary: [
+      "Female representation in Nigeria's National and State Assemblies has remained largely flat since 1999, even as female voter turnout has risen in many states. The bottleneck sits earlier than the ballot: women are far less likely than men to win party nominations in the first place.",
+      'Cost of campaigning, limited party structures for women, and informal gatekeeping by party leadership are the most consistently cited barriers. Proposed legislative quotas have repeatedly stalled before passage.',
+    ],
+    callouts: [
+      { value: '4.4%', label: 'of National Assembly seats held by women' },
+      { value: '1', label: 'female state governor elected since 1999' },
+      { value: '20%', label: 'of party candidates nationally are women' },
+    ],
+    pullQuote: 'The barrier to women in office in Nigeria is not the ballot box — it is the nomination room.',
+    suggests: 'Reserved-seat and candidate-quota proposals show the clearest path to rapid gains where they have been adopted elsewhere, but require sustained political will to pass. In the near term, party-level reforms to nomination costs and structured mentorship pipelines correlate with higher numbers of women on the ballot.',
+    sources: [
+      'Inter-Parliamentary Union (IPU). Women in National Parliaments, 2024.',
+      'Independent National Electoral Commission (INEC) results archive, 2023.',
+      'Nigeria Demographic and Health Survey (NDHS), 2023.',
+      'World Bank. Nigeria Gender Data Portal — Governance, 2023.',
+      'National Bureau of Statistics (NBS). Nigeria Gender Statistics, 2024.',
+    ],
+  },
+  {
+    id: 'surviving-childbirth-maternal-mortality',
+    tag: 'Maternal Health',
+    tagColor: '#4C9AD6',
+    title: "Surviving Childbirth: Nigeria's Maternal Mortality Divide",
+    desc: 'State-by-state maternal mortality, read against health-worker density, antenatal coverage and distance to care.',
+    meta: 'Published Mar 2026 · 13 pages',
+    category: 'Maternal Health',
+    deskLine: 'NarratEQ Research Desk · Verified brief · March 2026',
+    headlineFinding: {
+      pre: 'A woman giving birth in the North West faces ',
+      strong: 'roughly three times',
+      post: " the mortality risk of a woman in the South West — a divide that tracks health-worker density and distance to care more closely than wealth alone.",
+    },
+    summary: [
+      "Nigeria's maternal mortality rate is among the highest in the world, and national figures conceal enormous state-level variation. The North East and North West carry a disproportionate share of maternal deaths, driven by lower antenatal-care coverage, fewer skilled birth attendants per capita, and longer average distance to an equipped facility.",
+      'Antenatal-care coverage is the single strongest predictor of safer outcomes across the dataset, ahead of household income and urban/rural status. States that have raised antenatal attendance have seen measurable declines in maternal deaths within several years.',
+    ],
+    callouts: [
+      { value: '1,047', label: 'maternal deaths per 100,000 live births nationally' },
+      { value: '3×', label: 'higher mortality risk in the North West than the South West' },
+      { value: '57%', label: 'of births nationally are attended by a skilled health worker' },
+    ],
+    pullQuote: 'Antenatal care, not income, is the strongest signal we have for whether a mother survives childbirth in Nigeria.',
+    suggests: 'Expanding antenatal-care coverage and the supply of skilled birth attendants in the North East and North West would likely close more of the mortality gap than income-targeted interventions alone. Distance to an equipped facility remains an underweighted barrier in current programming.',
+    sources: [
+      'World Health Organization (WHO). Maternal Mortality Estimates, 2023.',
+      'Nigeria Demographic and Health Survey (NDHS), 2023.',
+      'UNICEF Nigeria. Maternal & Child Health Fact Sheet, 2022.',
+      'World Bank. Nigeria Gender Data Portal — Health, 2023.',
+      'Multiple Indicator Cluster Survey (MICS) / NBS, 2021.',
+    ],
+  },
+];
+
+module.exports = { reports };

@@ -1,0 +1,117 @@
+:root {
+  /* Design tokens — design_handoff_narrateq/README.md */
+  --navy: #1c2b5b;
+  --navy-hover: #16224a;
+  --footer-blue: #14213f;
+  --footer-divider: #233355;
+  --cerulean: #1e6cb7;
+  --high-blue: #4c9ad6;
+  --footer-wordmark: #6fa8dc;
+  --body: #2b3242;
+  --muted: #5b6478;
+  --tertiary: #8a93a6;
+  --tertiary-2: #9aa2b4;
+  --footer-text: #c7d0e4;
+  --footer-text-muted: #9fb0ce;
+  --footer-text-faint: #6f80a6;
+  --page-bg: #fafafa;
+  --surface: #ffffff;
+  --tint: #eef4fb;
+  --tint-border: #dce7f4;
+  --hairline: #e6e8ee;
+  --hairline-2: #eef0f4;
+  --input-border: #dde1eb;
+  --search-border: #d7dbe6;
+  --focus-ring: rgba(30, 108, 183, 0.1);
+
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: 'Roboto', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--page-bg);
+  font-family: var(--sans);
+  color: #3d3d3d;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+::selection {
+  background: var(--tint-border);
+  color: var(--navy);
+}
+
+::placeholder {
+  color: #9aa2b4;
+}
+
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+@keyframes neq-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes neq-fade-soft {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes neq-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.neq-fade {
+  animation: neq-fade 0.5s ease both;
+}
+
+.neq-fade-soft {
+  animation: neq-fade-soft 0.3s ease both;
+}

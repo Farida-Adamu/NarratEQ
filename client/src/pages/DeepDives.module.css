@@ -1,0 +1,166 @@
+.section {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.page {
+  padding-top: 56px;
+  padding-bottom: 80px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--high-blue);
+}
+
+.h1 {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  color: var(--navy);
+}
+
+@media (max-width: 680px) {
+  .h1 {
+    font-size: 27px;
+  }
+}
+
+.intro {
+  margin: 0 0 44px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 600px;
+}
+
+.list {
+  border-top: 1px solid var(--hairline);
+}
+
+.row {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+@media (max-width: 680px) {
+  .row {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+.tagRail {
+  flex-shrink: 0;
+  width: 132px;
+  padding-top: 3px;
+}
+
+@media (max-width: 680px) {
+  .tagRail {
+    width: auto;
+  }
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background: var(--tint);
+  border: 1px solid var(--tint-border);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin: 0 0 7px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--navy);
+}
+
+.desc {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.readLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--cerulean);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.readLink:hover {
+  color: var(--navy);
+}
+
+.meta {
+  font-size: 12.5px;
+  color: var(--tertiary-2);
+}
+
+.footerPrompt {
+  margin-top: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footerPromptText {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.requestButton {
+  white-space: nowrap;
+  background: var(--navy);
+  color: #fff;
+  border: 1px solid var(--navy);
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.requestButton:hover {
+  background: var(--navy-hover);
+  border-color: var(--navy-hover);
+}
